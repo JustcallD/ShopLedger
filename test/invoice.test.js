@@ -72,6 +72,16 @@ test('invoice #1008 matches 18% GST with no coupon', () => {
     { subtotal: 500, discount: 0, tax: 90, cgst: 45, sgst: 45, total: 590 });
 });
 
+test('invoice #1007 matches 12% and 5% HSN slabs with no coupon', () => {
+  const order = {
+    coupon: '',
+    items: [item('Ghee', 450, 2, '0405'), item('Sunflower oil', 190, 2, '1512')]
+  };
+  assertFigures(order,
+    { subtotal: 1280, discount: 0, tax: 127, cgst: 63.5, sgst: 63.5, total: 1407, gstPercents: [12, 5] },
+    { subtotal: 1280, discount: 0, tax: 127, cgst: 63.5, sgst: 63.5, total: 1407 });
+});
+
 
 test('invoice figures match checkout HSN slabs and pre-tax coupon discounts', () => {
   const cases = [
